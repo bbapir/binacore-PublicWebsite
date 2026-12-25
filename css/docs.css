@@ -1,0 +1,185 @@
+/* The documentation of Binacore Desktop (docs/): the contents at the left, the page in the middle, "On this page" at the
+   right. Colours, fonts and the header are the website's own (site.css). */
+
+.docs { display: grid; grid-template-columns: 16.5rem minmax(0, 46.5rem) minmax(0, 13rem); gap: 0 2.75rem; align-items: start; padding-top: 2.25rem; padding-bottom: 5.5rem; }
+
+/* ---- left: search and contents ---- */
+.doc-side { position: sticky; top: calc(var(--head) + 1.5rem); display: flex; flex-direction: column; max-height: calc(100vh - var(--head) - 2.5rem); min-width: 0; }
+.doc-search { position: relative; flex: none; }
+.doc-search input { width: 100%; height: 2.75rem; padding: 0 1.125rem; border: 1.5px solid #D3DAE1; border-radius: 62.4375rem; background: #fff; color: var(--ink); font: 400 0.9375rem/1 var(--sans); -webkit-appearance: none; appearance: none; }
+.doc-search input::placeholder { color: #7A8591; }
+.doc-search input:focus { outline: none; border-color: var(--steel-500); box-shadow: 0 0 0 3px rgba(47, 93, 124, .16); }
+.doc-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+html:not(.js) .doc-search { display: none; }
+.doc-found { position: absolute; z-index: 30; left: 0; top: calc(100% + 0.5rem); width: min(33rem, calc(100vw - 2 * var(--pad))); max-height: min(34rem, calc(100vh - var(--head) - 7rem)); overflow-y: auto; padding: 0.375rem; background: #fff; border: 1px solid var(--hair); border-radius: 0.875rem; box-shadow: 0 1.125rem 2.75rem rgba(18, 22, 28, .14); }
+.doc-hit { display: block; padding: 0.625rem 0.75rem; border-radius: 0.5rem; text-decoration: none; }
+.doc-hit:hover, .doc-hit.is-on { background: var(--steel-100); }
+.doc-hit__t { display: block; font-weight: 600; font-size: 0.9375rem; line-height: 1.3; }
+.doc-hit__t span { font-weight: 500; color: #3A444F; }
+.doc-hit__w { display: block; margin-top: 0.125rem; font-size: 0.75rem; color: var(--steel-500); font-weight: 500; }
+.doc-hit__s { display: block; margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
+.doc-hit mark { background: #FFE9A8; color: inherit; border-radius: 2px; padding: 0 1px; }
+.doc-none { padding: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+
+.doc-fold { display: none; }
+.doc-nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin-top: 1.25rem; padding: 0 0.25rem 1rem 0; font-size: 0.9375rem; line-height: 1.35; scrollbar-width: thin; }
+.doc-nav__part { margin-bottom: 0.625rem; }
+.doc-nav summary { display: flex; align-items: flex-start; gap: 0.375rem; padding: 0.4375rem 0.5rem; list-style: none; cursor: pointer; border-radius: 0.5rem; }
+.doc-nav summary::-webkit-details-marker { display: none; }
+.doc-nav__arrow { flex: none; width: 0.75rem; height: 0.75rem; margin-top: 0.25em; color: #66717D; transition: transform .15s; }
+.doc-nav details[open] > summary > .doc-nav__arrow { transform: rotate(90deg); }
+.doc-nav__part > summary { font-weight: 600; color: var(--ink); }
+.doc-nav__chapter { margin-left: 0.5rem; }
+.doc-nav__chapter > summary { color: #3A444F; }
+.doc-nav__chapter[open] > summary { color: var(--ink); font-weight: 600; }
+.doc-nav summary:hover { background: var(--mist); }
+.doc-nav summary:hover .doc-nav__arrow { color: var(--ink); }
+.doc-nav__n { font-variant-numeric: tabular-nums; margin-right: 0.1875rem; }
+.doc-nav__pages { margin: 0.125rem 0 0.375rem; }
+.doc-nav__pages { padding-left: 0.875rem; }
+.doc-nav__pages a { display: block; padding: 0.4375rem 0.75rem; border-radius: 0.5rem; color: #48535F; text-decoration: none; }
+.doc-nav__pages a:hover { background: var(--mist); color: var(--ink); }
+.doc-nav__pages a[aria-current="page"] { background: var(--steel-100); color: var(--ink); font-weight: 600; }
+
+/* ---- middle: the page ---- */
+.doc-page { min-width: 0; overflow-wrap: break-word; }
+.doc-where { font-size: 0.9375rem; color: var(--muted); }
+.doc-where a { text-decoration: none; }
+.doc-where a:hover { text-decoration: underline; }
+.doc-page h1 { margin-top: 0.75rem; font-size: clamp(2rem, 3.3vw, 2.875rem); line-height: 1.06; letter-spacing: -0.032em; }
+.doc-page .doc-lede, .doc-lede { margin-top: 1rem; font-size: clamp(1.125rem, 1.45vw, 1.25rem); line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.doc-page h2 { margin: 3.25rem 0 1rem; font-size: clamp(1.5rem, 2.1vw, 1.75rem); line-height: 1.12; letter-spacing: -0.024em; text-wrap: balance; }
+.doc-page h3 { margin: 2.25rem 0 0.625rem; font-size: 1.25rem; }
+.doc-page h4 { margin: 1.75rem 0 0.5rem; font-size: 1.0625rem; font-weight: 600; }
+.doc-page h2[id], .doc-page h3[id] { scroll-margin-top: 0.5rem; }      /* (the header's height is already kept free by site.css, scroll-padding-top) */
+.doc-page p { margin: 0 0 1rem; line-height: 1.55; }
+.doc-page .doc-lede + p { margin-top: 1rem; }
+.doc-page sub { font-size: 0.72em; line-height: 0; vertical-align: baseline; position: relative; top: 0.3em; }
+.doc-page strong { font-weight: 600; }
+.doc-page ul:not(.doc-see), .doc-page ol { margin: 0 0 1.125rem; padding-left: 1.375rem; line-height: 1.55; }
+.doc-page ul:not(.doc-see) { list-style: disc; }
+.doc-page ol { list-style: decimal; }
+.doc-page li { margin-bottom: 0.4375rem; padding-left: 0.1875rem; }
+.doc-page li::marker { color: #7A8591; }
+.doc-page p a, .doc-page li a, .doc-page td a, .doc-page figcaption a { font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; text-decoration-color: var(--amber); }
+.doc-page p a:hover, .doc-page li a:hover, .doc-page td a:hover { text-decoration-color: currentColor; }
+.doc-see { margin: 0 0 1rem; }
+.doc-see li { margin: 0 0 0.875rem; padding: 0; line-height: 1.5; }
+.doc-see li a { font-weight: 600; }
+
+.doc-fig { margin: 1.375rem 0 2rem; }
+.doc-fig__zoom { display: inline-block; max-width: 100%; cursor: zoom-in; border-radius: 0.625rem; }
+.doc-fig img { border-radius: 0.625rem; }
+.doc-fig--window img { box-shadow: 0 0 0 1px var(--hair); }
+.doc-fig figcaption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
+
+.doc-table { margin: 1.125rem 0 2rem; overflow-x: auto; border: 1px solid var(--hair); border-radius: 0.875rem; -webkit-overflow-scrolling: touch; }
+.doc-table table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+.doc-table th { padding: 0.8125rem 1rem; background: var(--mist); text-align: left; font-weight: 600; white-space: nowrap; }
+.doc-table td { padding: 0.8125rem 1rem; border-top: 1px solid var(--hair); vertical-align: top; }
+.doc-table__n { width: 3.25rem; padding-right: 0 !important; }
+.doc-num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; height: 1.5rem; padding: 0 0.3125rem; border-radius: 0.75rem; background: #D92D20; color: #fff; font-size: 0.8125rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.doc-table--fields table { min-width: 40rem; }
+.doc-table--fields td:nth-child(2) { width: 23%; }
+.doc-table--fields td:nth-child(4), .doc-table--library td:nth-child(3) { width: 4.75rem; }
+.doc-table--fields td:nth-child(5), .doc-table--library td:nth-child(4) { width: 19%; }
+.doc-table--library td:nth-child(1) { width: 26%; }
+.doc-table--library table, .doc-table--numbered table { min-width: 34rem; }
+.doc-table:not(.doc-table--fields):not(.doc-table--library):not(.doc-table--numbered) table { min-width: min(100%, 30rem); }
+.doc-table:not(.doc-table--fields):not(.doc-table--library):not(.doc-table--numbered) td:first-child { min-width: 7.5rem; }
+.doc-table:focus-visible, .doc-math:focus-visible { outline: 2px solid var(--steel-500); outline-offset: 2px; }
+
+.doc-math { margin: 0.375rem 0 1.25rem; padding: 0.375rem 0 0.625rem 1.25rem; overflow-x: auto; overflow-y: hidden; font-size: 1.0625rem; color: var(--ink); }
+.doc-math svg { display: block; max-width: none; }
+
+.doc-onpage { display: none; }
+.doc-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4.5rem; padding-top: 1.75rem; border-top: 1px solid var(--hair); }
+.doc-step { display: block; padding: 1.125rem 1.375rem 1.25rem; border-radius: 0.875rem; background: var(--steel-100); color: var(--ink); text-decoration: none; transition: background .2s, transform .2s ease; }
+.doc-step:hover { background: #D3E1EC; transform: translateY(-0.125rem); }
+.doc-step:focus-visible { outline: 2px solid var(--steel-500); outline-offset: 2px; }
+.doc-step span { display: flex; align-items: center; gap: 0.375rem; font-size: 0.875rem; font-weight: 500; color: var(--steel-500); }
+.doc-step strong { display: block; margin-top: 0.3125rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+.doc-step--next { text-align: right; }
+.doc-step--next span { justify-content: flex-end; }
+.doc-step--next svg { transform: rotate(180deg); }
+
+/* ---- right: on this page ---- */
+.doc-toc { position: sticky; top: calc(var(--head) + 1.5rem); max-height: calc(100vh - var(--head) - 2.5rem); overflow-y: auto; padding: 0.875rem 0 1rem; font-size: 0.875rem; line-height: 1.35; scrollbar-width: thin; }
+.doc-toc__head { font-weight: 600; margin-bottom: 0.5rem; }
+.doc-toc a { display: block; padding: 0.3125rem 0; color: var(--muted); text-decoration: none; }
+.doc-toc a:hover, .doc-toc a.is-on { color: var(--ink); }
+.doc-toc a.is-on { font-weight: 600; }
+
+/* ---- a picture, larger ---- */
+.doc-light { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(14, 22, 30, .82); cursor: zoom-out; }
+.doc-light img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 0.5rem; background: #fff; box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .4); }
+.doc-light button { position: absolute; top: 1rem; right: 1rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: #fff; color: var(--ink); font: 400 1.5rem/1 var(--sans); cursor: pointer; }
+
+/* ---- the start page ---- */
+.docs-start { padding-top: 3.25rem; padding-bottom: 6rem; }
+.docs-start__head h1 { font-size: clamp(2.25rem, 4.2vw, 3.5rem); }
+.docs-start__head .doc-lede { margin-top: 0.875rem; }
+.docs-start__head .doc-search { max-width: 30rem; margin-top: 1.75rem; }
+.docs-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 3rem; }
+.docs-parts a { display: block; height: 100%; padding: 2rem 2rem 2.25rem; border-radius: var(--r); background: var(--mist); text-decoration: none; transition: background .2s, transform .25s ease; }
+.docs-parts a:hover { background: #EAEEF2; transform: translateY(-0.1875rem); }
+.docs-parts h2 { font-size: clamp(1.375rem, 2vw, 1.75rem); }
+.docs-parts p { margin-top: 0.5rem; color: var(--muted); }
+
+/* ---- narrower: "On this page" folds into the page, then the contents fold too ---- */
+@media (max-width: 1180px) {
+  .docs { grid-template-columns: 15rem minmax(0, 1fr); gap: 0 2.25rem; }
+  .doc-toc { display: none; }
+  .doc-onpage { display: block; margin: 1.5rem 0 0; border: 1px solid var(--hair); border-radius: 0.75rem; font-size: 0.9375rem; }
+  .doc-onpage summary { padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; }
+  .doc-onpage ul { padding: 0 1rem 0.75rem !important; margin: 0 !important; list-style: none !important; }
+  .doc-onpage li { margin: 0; padding: 0; }
+  .doc-onpage li a { display: block; padding: 0.3125rem 0; font-weight: 400; color: var(--muted); text-decoration: none; }
+}
+@media (max-width: 900px) {
+  .docs { display: block; padding-top: 1.25rem; padding-bottom: 4rem; }
+  .doc-side { position: static; display: block; max-height: none; margin-bottom: 1.75rem; }
+  .doc-found { width: 100%; max-height: 60vh; }
+  .js .doc-fold { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 0.75rem; padding: 0.75rem 1rem; border: 1px solid var(--hair); border-radius: 0.75rem; background: #fff; color: var(--ink); font: 600 0.9375rem/1.2 var(--sans); cursor: pointer; }
+  .js .doc-fold::after { content: ""; width: 0.5rem; height: 0.5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+  .js .doc-fold[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .doc-nav { overflow: visible; margin-top: 0.75rem; padding: 0.5rem; border: 1px solid var(--hair); border-radius: 0.75rem; }
+  .js .doc-nav { display: none; }
+  .js .doc-side.is-open .doc-nav { display: block; }
+  .doc-page h2 { margin-top: 2.5rem; }
+  .doc-table table { font-size: 0.9375rem; }
+  .doc-table th, .doc-table td { padding: 0.6875rem 0.8125rem; }
+  .doc-math { padding-left: 0; font-size: 1rem; }
+  .doc-steps { margin-top: 3.25rem; }
+  .docs-start { padding-top: 2rem; padding-bottom: 4rem; }
+  .docs-parts { grid-template-columns: 1fr; margin-top: 2rem; }
+  .docs-parts a { padding: 1.5rem; }
+}
+@media (max-width: 560px) {
+  .doc-steps { grid-template-columns: 1fr; }
+  .doc-step--next { text-align: left; }
+  .doc-step--next span { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .js .doc-fold::after, .doc-nav__arrow { transition: none; } }
+
+/* ---- a clean print of a page: no menu, no contents ---- */
+@media print {
+  html { font-size: 10.5pt; }
+  .site-header, .site-footer, .skip, .doc-side, .doc-toc, .doc-onpage, .doc-steps, .doc-light { display: none !important; }
+  .docs, .docs-start { display: block; max-width: none; padding: 0; }
+  .doc-page { max-width: none; }
+  .doc-page h1 { margin-top: 0.25rem; }
+  .doc-page h2 { margin-top: 1.75rem; break-after: avoid; }
+  .doc-page h3, .doc-page h4 { break-after: avoid; }
+  .doc-page a { text-decoration: none !important; font-weight: inherit !important; }
+  .doc-fig, .doc-table tr, .doc-math { break-inside: avoid; }
+  .doc-fig__zoom { cursor: auto; }
+  .doc-table { overflow: visible; border-radius: 0; }
+  .doc-table table { min-width: 0 !important; font-size: 9pt; }
+  .doc-table th { white-space: normal; }
+  .doc-table th, .doc-table td { padding: 5pt 6pt; }
+  .doc-num, .doc-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .doc-math { overflow: visible; }
+  .doc-math svg { max-width: 100%; height: auto; }
+  @page { margin: 16mm 15mm; }
+}
